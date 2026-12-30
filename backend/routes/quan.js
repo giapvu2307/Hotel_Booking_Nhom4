@@ -58,6 +58,17 @@ router.put('/bookings/:id/status', chiQuanTri, async (req, res) => {
 });
 
 // ---------- 10. Đánh giá ----------
+router.get('/reviews', chiQuanTri, async (req, res) => {
+  const reviews = await truyVan(
+    `SELECT rv.*, u.ho_ten, r.so_phong
+     FROM reviews rv
+     JOIN users u ON rv.user_id = u.id
+     JOIN rooms r ON rv.room_id = r.id
+     ORDER BY rv.ngay_tao DESC`
+  );
+
+  res.json(reviews);
+});
 router.get('/rooms/:id/reviews', async (req, res) => {
   const id = req.params.id;
   const reviews = await truyVan(
